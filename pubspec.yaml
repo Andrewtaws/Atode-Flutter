@@ -9,6 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_svg: ^2.6.0
   go_router: ^18.2.1
   material_ui: ^1.1.0
   shared_preferences: ^2.5.6
@@ -25,6 +26,7 @@ flutter:
   # Illustrations exported from Figma 160:1956 at 1x (via the web
   # prototype). Replace with 2x and 3x exports for sharper phones.
   assets:
+    - assets/brand/
     - assets/illustrations/
 
   # Inter 4.1 (SIL Open Font License, see assets/fonts/Inter-OFL.txt).

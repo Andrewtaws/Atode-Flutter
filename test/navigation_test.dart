@@ -90,7 +90,9 @@ void main() {
       'Park it till 6pm',
       'Done',
     ]) {
-      await tester.tap(find.widgetWithText(FilledButton, step).first);
+      final button = find.widgetWithText(FilledButton, step);
+      await tester.scrollUntilVisible(button, 200);
+      await tester.tap(button);
       await tester.pumpAndSettle();
     }
     expect(find.text('Welcome back'), findsOneWidget);
