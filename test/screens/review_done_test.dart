@@ -58,7 +58,7 @@ void main() {
     expect(find.text('Money worries'), findsNothing);
     await tapVisible(tester, find.text('Work related'));
     await tapVisible(tester, find.text('Yes'));
-    await tapVisible(tester, find.text('Not now, review tomorrow'));
+    await tapVisible(tester, find.text('Not now, park it again'));
     await tapVisible(tester, find.text('Update my thought'));
     await tapVisible(tester, find.text('Done'));
     expect(find.text('Welcome back'), findsOneWidget);

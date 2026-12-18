@@ -25,7 +25,7 @@ const focusIdeas = [
 class ReviewDoneScreen extends StatelessWidget {
   const ReviewDoneScreen({super.key, this.outcome});
 
-  /// An [Outcome] name, or "again" for "Not now, review tomorrow".
+  /// An [Outcome] name, or "again" for "Not now, park it again".
   final String? outcome;
 
   @override
