@@ -63,11 +63,13 @@ class UrgentButton extends StatelessWidget {
     required this.label,
     this.onPressed,
     this.semanticsLabel,
+    this.focusNode,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final String? semanticsLabel;
+  final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -78,6 +80,7 @@ class UrgentButton extends StatelessWidget {
           backgroundColor: AtodeColors.ink,
           foregroundColor: AtodeColors.white,
         ),
+        focusNode: focusNode,
         onPressed: onPressed,
         child: Text(
           label,
@@ -144,7 +147,10 @@ class BackLink extends StatelessWidget {
 
 /// "I need help now". Red, on every screen, opens the support screen.
 class HelpButton extends StatelessWidget {
-  const HelpButton({super.key});
+  const HelpButton({super.key, this.onPressed});
+
+  /// Replaces opening the support screen, for use on that screen.
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -159,7 +165,7 @@ class HelpButton extends StatelessWidget {
         textStyle: Theme.of(context).textTheme.labelLarge
             ?.copyWith(fontWeight: FontWeight.w500),
       ),
-      onPressed: () => context.push(Routes.help),
+      onPressed: onPressed ?? () => context.push(Routes.help),
       icon: const _HelpCross(),
       label: const Text('I need help now'),
     );

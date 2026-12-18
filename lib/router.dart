@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
 import 'screens/component_gallery.dart';
+import 'screens/help_screen.dart';
 import 'screens/placeholder_screens.dart';
 
 /// Every screen in version 1, by its address.

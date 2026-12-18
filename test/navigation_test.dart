@@ -46,15 +46,10 @@ void main() {
         handle.dispose();
       });
 
-      testWidgets('shows "I need help now" except on the help screen', (
-        tester,
-      ) async {
+      testWidgets('shows "I need help now"', (tester) async {
         await tester.pumpWidget(AtodeApp(initialLocation: route));
         await tester.pumpAndSettle();
-        expect(
-          find.text('I need help now'),
-          route == Routes.help ? findsNothing : findsOneWidget,
-        );
+        expect(find.text('I need help now'), findsOneWidget);
       });
 
       testWidgets('meets tap target, label and contrast guidelines', (

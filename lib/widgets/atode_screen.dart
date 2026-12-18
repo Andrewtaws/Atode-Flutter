@@ -21,12 +21,16 @@ class AtodeScreen extends StatelessWidget {
     required this.children,
     this.showBack = false,
     this.showHelp = true,
+    this.onHelp,
   });
 
   final String title;
   final List<Widget> children;
   final bool showBack;
   final bool showHelp;
+
+  /// What "I need help now" does here. Opens the support screen if unset.
+  final VoidCallback? onHelp;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +52,7 @@ class AtodeScreen extends StatelessWidget {
                     alignment: Alignment.centerRight,
                     child: Semantics(
                       sortKey: const OrdinalSortKey(1),
-                      child: const HelpButton(),
+                      child: HelpButton(onPressed: onHelp),
                     ),
                   ),
                 if (showBack)
