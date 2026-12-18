@@ -10,13 +10,11 @@ import 'screens/onboarding/ticket_screen.dart';
 import 'screens/onboarding/welcome_screen.dart';
 import 'screens/onboarding/worry_time_screen.dart';
 import 'screens/park/quick_add_screen.dart';
-import 'screens/placeholder_screens.dart';
+import 'screens/review/review_done_screen.dart';
 import 'screens/review/review_screen.dart';
 import 'screens/review/review_worry_screens.dart';
 
 /// Every screen in version 1, by its address.
-///
-/// The screens are placeholders until their own block in the build plan.
 abstract final class Routes {
   // Onboarding (blocks 7 to 9)
   static const welcome = '/';
@@ -107,7 +105,9 @@ GoRouter buildRouter({String initialLocation = Routes.welcome}) {
       ),
       GoRoute(
         path: Routes.pastWorryPath,
-        builder: (context, state) => const PastWorryScreen(),
+        builder: (context, state) => PastWorryScreen(
+          ticket: int.tryParse(state.uri.queryParameters['t'] ?? ''),
+        ),
       ),
       GoRoute(
         path: Routes.reviewStillAffects,
@@ -123,7 +123,8 @@ GoRouter buildRouter({String initialLocation = Routes.welcome}) {
       ),
       GoRoute(
         path: Routes.reviewDone,
-        builder: (context, state) => const ReviewDoneScreen(),
+        builder: (context, state) =>
+            ReviewDoneScreen(outcome: state.uri.queryParameters['outcome']),
       ),
       GoRoute(
         path: Routes.help,
