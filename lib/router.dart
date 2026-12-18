@@ -9,6 +9,7 @@ import 'screens/onboarding/how_it_works_screen.dart';
 import 'screens/onboarding/ticket_screen.dart';
 import 'screens/onboarding/welcome_screen.dart';
 import 'screens/onboarding/worry_time_screen.dart';
+import 'screens/park/quick_add_screen.dart';
 import 'screens/placeholder_screens.dart';
 
 /// Every screen in version 1, by its address.
@@ -23,7 +24,8 @@ abstract final class Routes {
   static const ticket = '/ticket';
 
   /// The ticket for a parked worry.
-  static String ticketFor(int number) => '$ticket?t=$number';
+  static String ticketFor(int number, {bool quickAdd = false}) =>
+      '$ticket?t=$number${quickAdd ? '&from=add' : ''}';
 
   /// "Edit my thought" for a parked worry.
   static String editWorry(int number) => '$firstWorry?edit=$number';
@@ -71,6 +73,7 @@ GoRouter buildRouter({String initialLocation = Routes.welcome}) {
         path: Routes.ticket,
         builder: (context, state) => TicketScreen(
           ticket: int.tryParse(state.uri.queryParameters['t'] ?? '') ?? 0,
+          fromQuickAdd: state.uri.queryParameters['from'] == 'add',
         ),
       ),
       GoRoute(

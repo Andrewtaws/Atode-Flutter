@@ -11,9 +11,16 @@ import '../../widgets/cards.dart';
 
 /// 5. Ticket created (Figma 160:2115).
 class TicketScreen extends StatefulWidget {
-  const TicketScreen({super.key, required this.ticket});
+  const TicketScreen({
+    super.key,
+    required this.ticket,
+    this.fromQuickAdd = false,
+  });
 
   final int ticket;
+
+  /// After Quick add rather than onboarding: no "how Atode works" words.
+  final bool fromQuickAdd;
 
   @override
   State<TicketScreen> createState() => _TicketScreenState();
@@ -57,8 +64,13 @@ class _TicketScreenState extends State<TicketScreen> {
       'Ticket removed. Nothing new is parked.',
       Directionality.of(context),
     );
-    if (mounted) {
-      context.canPop() ? context.pop() : context.go(Routes.home);
+    if (!mounted) return;
+    if (widget.fromQuickAdd) {
+      context.pushReplacement(Routes.quickAdd);
+    } else if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(Routes.home);
     }
   }
 
@@ -70,14 +82,16 @@ class _TicketScreenState extends State<TicketScreen> {
     void home() => context.go(Routes.home);
 
     return AtodeScreen(
-      title: 'That’s how Atode works',
+      title: widget.fromQuickAdd ? 'It’s parked' : 'That’s how Atode works',
       bottom: [
-        Text(
-          'Next time a worry pops up, open Atode and tap. That’s all.',
-          textAlign: TextAlign.center,
-          style: textTheme.bodySmall,
-        ),
-        const SizedBox(height: AtodeSpace.md),
+        if (!widget.fromQuickAdd) ...[
+          Text(
+            'Next time a worry pops up, open Atode and tap. That’s all.',
+            textAlign: TextAlign.center,
+            style: textTheme.bodySmall,
+          ),
+          const SizedBox(height: AtodeSpace.md),
+        ],
         PrimaryButton(label: 'Done', onPressed: home),
       ],
       children: [
