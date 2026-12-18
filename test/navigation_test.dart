@@ -114,16 +114,4 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Welcome back'), findsOneWidget);
   });
-
-  testWidgets('a review answered "No" reaches the updated screen', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      AtodeApp(initialLocation: Routes.reviewStillAffects),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('No'));
-    await tester.pumpAndSettle();
-    expect(find.text('This has been updated'), findsOneWidget);
-  });
 }

@@ -12,6 +12,7 @@ import 'screens/onboarding/worry_time_screen.dart';
 import 'screens/park/quick_add_screen.dart';
 import 'screens/placeholder_screens.dart';
 import 'screens/review/review_screen.dart';
+import 'screens/review/review_worry_screens.dart';
 
 /// Every screen in version 1, by its address.
 ///
@@ -44,6 +45,13 @@ abstract final class Routes {
 
   /// Reviewing one parked worry.
   static String reviewWorry(int number) => '$reviewStillAffects?t=$number';
+
+  /// Step 2 of reviewing one parked worry.
+  static String reviewAct(int number) => '$reviewWhatCanBeDone?t=$number';
+
+  /// The end of a review: [outcome] is an [Outcome] name, or "again".
+  static String reviewDoneWith(String outcome) =>
+      '$reviewDone?outcome=$outcome';
 
   /// Reading one reviewed worry.
   static String pastWorry(int number) => '$pastWorryPath?t=$number';
@@ -103,11 +111,15 @@ GoRouter buildRouter({String initialLocation = Routes.welcome}) {
       ),
       GoRoute(
         path: Routes.reviewStillAffects,
-        builder: (context, state) => const ReviewStillAffectsScreen(),
+        builder: (context, state) => ReviewStillAffectsScreen(
+          ticket: int.tryParse(state.uri.queryParameters['t'] ?? ''),
+        ),
       ),
       GoRoute(
         path: Routes.reviewWhatCanBeDone,
-        builder: (context, state) => const ReviewWhatCanBeDoneScreen(),
+        builder: (context, state) => ReviewWhatCanBeDoneScreen(
+          ticket: int.tryParse(state.uri.queryParameters['t'] ?? ''),
+        ),
       ),
       GoRoute(
         path: Routes.reviewDone,
