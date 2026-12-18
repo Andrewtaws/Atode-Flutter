@@ -8,17 +8,6 @@ import '../widgets/atode_screen.dart';
 // screen in its own block of the build plan. The buttons only show the
 // way through the app.
 
-class WorryTimeScreen extends StatelessWidget {
-  const WorryTimeScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) => _Placeholder(
-    title: 'When should you collect your worries?',
-    block: 8,
-    next: const {'Use 6pm': Routes.firstWorry},
-  );
-}
-
 class FirstWorryScreen extends StatelessWidget {
   const FirstWorryScreen({super.key});
 
