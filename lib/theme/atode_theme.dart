@@ -1,3 +1,5 @@
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoPageTransitionsBuilder;
 import 'package:material_ui/material_ui.dart';
 
 import 'tokens.dart';
@@ -49,6 +51,16 @@ abstract final class AtodeTheme {
       visualDensity: VisualDensity.standard,
       focusColor: AtodeColors.lilac200,
       splashFactory: InkSparkle.splashFactory,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: ReducedMotionTransitions(
+            PredictiveBackPageTransitionsBuilder(),
+          ),
+          TargetPlatform.iOS: ReducedMotionTransitions(
+            CupertinoPageTransitionsBuilder(),
+          ),
+        },
+      ),
       filledButtonTheme: FilledButtonThemeData(
         style: ButtonStyle(
           minimumSize: const WidgetStatePropertyAll(
@@ -295,4 +307,30 @@ class AtodeExtras extends ThemeExtension<AtodeExtras> {
 
   @override
   AtodeExtras lerp(AtodeExtras? other, double t) => this;
+}
+
+/// Uses [motion] for screen changes, or none at all when the phone's
+/// "remove animations" setting is on.
+class ReducedMotionTransitions extends PageTransitionsBuilder {
+  const ReducedMotionTransitions(this.motion);
+
+  final PageTransitionsBuilder motion;
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    return motion.buildTransitions(
+      route,
+      context,
+      animation,
+      secondaryAnimation,
+      child,
+    );
+  }
 }

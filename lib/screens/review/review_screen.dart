@@ -9,6 +9,7 @@ import '../../theme/atode_theme.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/atode_screen.dart';
 import '../../widgets/buttons.dart';
+import '../../widgets/focus_ring.dart';
 
 /// Review worries: the parked worries as sticky notes, and the reviewed
 /// ones under "Past worries" (Figma 169:867).
@@ -183,55 +184,58 @@ class NoteCard extends StatelessWidget {
     return MergeSemantics(
       child: Semantics(
         button: onTap != null,
-        child: Material(
-          color: color,
-          shape: RoundedRectangleBorder(
-            borderRadius: radius,
-            side: const BorderSide(color: AtodeColors.lineDecorative),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onTap,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: AtodeSize.tapMin),
-              child: Padding(
-                padding: const EdgeInsets.all(AtodeSpace.lg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Worry $number · $meta',
-                      style: textTheme.labelMedium?.copyWith(color: muted),
-                    ),
-                    const SizedBox(height: AtodeSpace.xs),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            noteTitle(worry.topic),
-                            style: textTheme.titleLarge,
+        child: FocusRing(
+          radius: AtodeRadius.card,
+          child: Material(
+            color: color,
+            shape: RoundedRectangleBorder(
+              borderRadius: radius,
+              side: const BorderSide(color: AtodeColors.lineDecorative),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onTap,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: AtodeSize.tapMin),
+                child: Padding(
+                  padding: const EdgeInsets.all(AtodeSpace.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Worry $number · $meta',
+                        style: textTheme.labelMedium?.copyWith(color: muted),
+                      ),
+                      const SizedBox(height: AtodeSpace.xs),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              noteTitle(worry.topic),
+                              style: textTheme.titleLarge,
+                            ),
+                          ),
+                          const ExcludeSemantics(
+                            child: Icon(Icons.arrow_forward, size: 24),
+                          ),
+                        ],
+                      ),
+                      if (worry.words.isNotEmpty) ...[
+                        const SizedBox(height: AtodeSpace.xs),
+                        Text(worry.words, style: textTheme.bodyLarge),
+                      ],
+                      if (extra != null) ...[
+                        const SizedBox(height: AtodeSpace.sm),
+                        Text(
+                          extra!,
+                          style: textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                        const ExcludeSemantics(
-                          child: Icon(Icons.arrow_forward, size: 24),
-                        ),
                       ],
-                    ),
-                    if (worry.words.isNotEmpty) ...[
-                      const SizedBox(height: AtodeSpace.xs),
-                      Text(worry.words, style: textTheme.bodyLarge),
                     ],
-                    if (extra != null) ...[
-                      const SizedBox(height: AtodeSpace.sm),
-                      Text(
-                        extra!,
-                        style: textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ],
+                  ),
                 ),
               ),
             ),

@@ -4,7 +4,7 @@ Atode helps you park a worry now and collect it at a set time, based on the CBT 
 
 Everything stays on the phone. There are no accounts and nothing is sent anywhere. Atode isn't for emergencies, and the help screen stays in every version.
 
-The app must meet WCAG 2.2 Level AA.
+The app must meet WCAG 2.2 Level AA. See [docs/accessibility.md](docs/accessibility.md) for how each criterion is met and checked.
 
 ## Run it
 

@@ -88,7 +88,12 @@ class _HelpScreenState extends State<HelpScreen> {
   Future<void> _jumpTo999() async {
     final target = _call999Key.currentContext;
     if (target != null) {
-      await Scrollable.ensureVisible(target, duration: AtodeMotion.fast);
+      await Scrollable.ensureVisible(
+        target,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : AtodeMotion.fast,
+      );
     }
     _call999Focus.requestFocus();
     if (mounted) {
