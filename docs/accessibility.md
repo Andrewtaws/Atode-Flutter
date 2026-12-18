@@ -35,6 +35,7 @@ Last full pass: block 16, 18 Dec 2026.
 | 2.2.1 Timing adjustable | Nothing times out. Messages that need an action stay until dismissed. | Test |
 | 2.2.2 Pause, stop, hide | Nothing moves or updates on its own. | n/a |
 | 2.3.1 Three flashes | Nothing flashes. | n/a |
+| Reduced motion (beyond AA) | With the phone's "remove animations" setting on, screens change with no animation. | Test |
 | 2.4.1 Bypass blocks | Each screen is short; "I need help now" is first after the title. | Review |
 | 2.4.2 Page titled | Every screen's title names the screen for screen readers. | Test (every route) |
 | 2.4.3 Focus order | Focus follows the reading order. | Test |

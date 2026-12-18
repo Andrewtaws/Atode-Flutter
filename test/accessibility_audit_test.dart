@@ -7,6 +7,8 @@
 //   screen when it gets focus.
 // - 1.4.10 Reflow: a 320 wide screen at 200% text shows everything without
 //   sideways scrolling or anything cut off.
+// - Reduced motion: screens change with no animation when the phone's
+//   "remove animations" setting is on.
 // - 2.5.8 Target size: every control at least 48 by 48 (Android's own
 //   guideline, stricter than AA's 24).
 
@@ -128,4 +130,24 @@ void main() {
       });
     });
   }
+
+  testWidgets('no screen animation when the phone asks for less motion', (
+    tester,
+  ) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final store = await _storeWithData();
+    await tester.pumpWidget(
+      AtodeApp(store: store, initialLocation: Routes.home),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('I need help now'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1));
+    final title = find.text('You don’t have to carry this alone');
+    final early = tester.getTopLeft(title);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(title), early);
+  });
 }
