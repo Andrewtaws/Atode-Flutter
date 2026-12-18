@@ -1,0 +1,95 @@
+import 'package:flutter/foundation.dart';
+import 'package:go_router/go_router.dart';
+
+import 'screens/component_gallery.dart';
+import 'screens/help_screen.dart';
+import 'screens/placeholder_screens.dart';
+
+/// Every screen in version 1, by its address.
+///
+/// The screens are placeholders until their own block in the build plan.
+abstract final class Routes {
+  // Onboarding (blocks 7 to 9)
+  static const welcome = '/';
+  static const howItWorks = '/how-it-works';
+  static const worryTime = '/worry-time';
+  static const firstWorry = '/first-worry';
+  static const ticket = '/ticket';
+
+  // Everyday use (blocks 10 and 11)
+  static const home = '/home';
+  static const quickAdd = '/add';
+
+  // Review (blocks 13 to 15)
+  static const review = '/review';
+  static const reviewStillAffects = '/review/still-affects';
+  static const reviewWhatCanBeDone = '/review/what-can-be-done';
+  static const reviewDone = '/review/done';
+
+  // Support (block 5)
+  static const help = '/help';
+
+  // Every component on one screen. Debug builds only.
+  static const components = '/components';
+}
+
+GoRouter buildRouter({String initialLocation = Routes.welcome}) {
+  return GoRouter(
+    initialLocation: initialLocation,
+    routes: [
+      GoRoute(
+        path: Routes.welcome,
+        builder: (context, state) => const WelcomeScreen(),
+      ),
+      GoRoute(
+        path: Routes.howItWorks,
+        builder: (context, state) => const HowItWorksScreen(),
+      ),
+      GoRoute(
+        path: Routes.worryTime,
+        builder: (context, state) => const WorryTimeScreen(),
+      ),
+      GoRoute(
+        path: Routes.firstWorry,
+        builder: (context, state) => const FirstWorryScreen(),
+      ),
+      GoRoute(
+        path: Routes.ticket,
+        builder: (context, state) => const TicketScreen(),
+      ),
+      GoRoute(
+        path: Routes.home,
+        builder: (context, state) => const HomeScreen(),
+      ),
+      GoRoute(
+        path: Routes.quickAdd,
+        builder: (context, state) => const QuickAddScreen(),
+      ),
+      GoRoute(
+        path: Routes.review,
+        builder: (context, state) => const ReviewScreen(),
+      ),
+      GoRoute(
+        path: Routes.reviewStillAffects,
+        builder: (context, state) => const ReviewStillAffectsScreen(),
+      ),
+      GoRoute(
+        path: Routes.reviewWhatCanBeDone,
+        builder: (context, state) => const ReviewWhatCanBeDoneScreen(),
+      ),
+      GoRoute(
+        path: Routes.reviewDone,
+        builder: (context, state) => const ReviewDoneScreen(),
+      ),
+      GoRoute(
+        path: Routes.help,
+        builder: (context, state) => const HelpScreen(),
+      ),
+      if (kDebugMode)
+        GoRoute(
+          path: Routes.components,
+          builder: (context, state) => const ComponentGalleryScreen(),
+        ),
+    ],
+  );
+}

@@ -1,0 +1,44 @@
+name: atode
+description: "Atode: park a worry now, collect it later."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  go_router: ^18.2.1
+  material_ui: ^1.1.0
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Illustrations exported from Figma 160:1956 at 1x (via the web
+  # prototype). Replace with 2x and 3x exports for sharper phones.
+  assets:
+    - assets/illustrations/
+
+  # Inter 4.1 (SIL Open Font License, see assets/fonts/Inter-OFL.txt).
+  # Bundled so the app needs no network to look right.
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Inter-Black.ttf
+          weight: 900
