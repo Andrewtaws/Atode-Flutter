@@ -8,31 +8,6 @@ import '../widgets/atode_screen.dart';
 // screen in its own block of the build plan. The buttons only show the
 // way through the app.
 
-class FirstWorryScreen extends StatelessWidget {
-  const FirstWorryScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) => _Placeholder(
-    title: 'What’s on your mind right now?',
-    block: 9,
-    next: const {
-      'Park it till 6pm': Routes.ticket,
-      'Nothing right now, skip': Routes.home,
-    },
-  );
-}
-
-class TicketScreen extends StatelessWidget {
-  const TicketScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) => _Placeholder(
-    title: 'That’s how Atode works',
-    block: 9,
-    next: const {'Done': Routes.home},
-  );
-}
-
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 

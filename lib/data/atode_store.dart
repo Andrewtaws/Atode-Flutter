@@ -40,6 +40,9 @@ class AtodeStore extends ChangeNotifier {
   factory AtodeStore.inMemory({DateTime Function()? clock}) =>
       AtodeStore.withStorage(MemoryStore(), clock: clock);
 
+  /// The current time, from the store's clock (fixed in tests).
+  DateTime now() => _now();
+
   bool get onboarded => _onboarded;
   WorryTime get worryTime => _worryTime;
   bool get reminderOn => _reminderOn;

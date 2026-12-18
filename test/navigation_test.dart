@@ -3,6 +3,8 @@ import 'package:atode/router.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'helpers.dart';
+
 const titles = {
   Routes.welcome: 'Welcome to Atode',
   Routes.howItWorks: 'How it works',
@@ -87,11 +89,14 @@ void main() {
       'Get started',
       'Get started',
       'Use 6pm',
+      'My work',
       'Park it till 6pm',
       'Done',
     ]) {
-      final button = find.widgetWithText(FilledButton, step);
-      await tester.scrollUntilVisible(button, 200);
+      final button = step == 'My work'
+          ? find.text(step)
+          : find.widgetWithText(FilledButton, step);
+      await scrollTo(tester, button);
       await tester.tap(button);
       await tester.pumpAndSettle();
     }
