@@ -25,6 +25,10 @@ flutter test
 
 GitHub Actions runs the same checks on every pull request and builds a debug Android app. You can download it from the run's **Artifacts** section and install it on a phone.
 
+## Test builds for Google Play
+
+The **Release build** workflow makes a signed app bundle for Play Console internal testing. [docs/release.md](docs/release.md) has the one-time setup and the steps for each build.
+
 ## iOS
 
 The `ios/` project is included so the same code runs on iPhone later. Building it needs a Mac with Xcode, and releasing it needs an Apple developer account.
