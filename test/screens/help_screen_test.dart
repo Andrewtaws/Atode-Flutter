@@ -112,9 +112,13 @@ void main() {
 
   testWidgets('the Welcome safety note opens help', (tester) async {
     await tester.pumpWidget(AtodeApp());
-    await tester.tap(
-      find.text('If you’re not safe, get help now', findRichText: true),
+    final link = find.text(
+      'If you’re not safe, get help now',
+      findRichText: true,
     );
+    await tester.ensureVisible(link);
+    await tester.pumpAndSettle();
+    await tester.tap(link);
     await tester.pumpAndSettle();
     expect(find.text('You don’t have to carry this alone'), findsOneWidget);
   });

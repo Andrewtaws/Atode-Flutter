@@ -3,35 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../router.dart';
 import '../widgets/atode_screen.dart';
-import '../widgets/cards.dart';
 
 // Placeholder screens with their Figma titles. Each is replaced by the real
 // screen in its own block of the build plan. The buttons only show the
 // way through the app.
-
-class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) => _Placeholder(
-    title: 'Welcome to Atode',
-    block: 7,
-    next: const {'Get started': Routes.howItWorks},
-    extra: SafetyNote(onGetHelp: () => context.push(Routes.help)),
-  );
-}
-
-class HowItWorksScreen extends StatelessWidget {
-  const HowItWorksScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) => _Placeholder(
-    title: 'How it works',
-    block: 7,
-    showBack: true,
-    next: const {'Get started': Routes.worryTime},
-  );
-}
 
 class WorryTimeScreen extends StatelessWidget {
   const WorryTimeScreen({super.key});
@@ -148,14 +123,12 @@ class _Placeholder extends StatelessWidget {
     required this.block,
     required this.next,
     this.showBack = false,
-    this.extra,
   });
 
   final String title;
   final int block;
   final Map<String, String> next;
   final bool showBack;
-  final Widget? extra;
 
   @override
   Widget build(BuildContext context) {
@@ -164,7 +137,6 @@ class _Placeholder extends StatelessWidget {
       showBack: showBack,
       children: [
         Text('This screen is built in block $block.'),
-        if (extra != null) ...[const SizedBox(height: 24), extra!],
         const SizedBox(height: 24),
         for (final entry in next.entries) ...[
           FilledButton(
