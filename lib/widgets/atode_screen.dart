@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../router.dart';
+import '../theme/atode_theme.dart';
 
 /// The frame every Atode screen sits in.
 ///
@@ -96,7 +97,14 @@ class HelpButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final extras = AtodeExtras.of(context);
     return FilledButton.icon(
+      style: FilledButton.styleFrom(
+        backgroundColor: extras.help,
+        foregroundColor: extras.onHelp,
+        minimumSize: const Size(48, 44),
+        shape: const StadiumBorder(),
+      ),
       onPressed: () => context.push(Routes.help),
       icon: const Icon(Icons.add_box),
       label: const Text('I need help now'),

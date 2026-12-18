@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'router.dart';
+import 'theme/atode_theme.dart';
 
 /// The root of the Atode app.
 class AtodeApp extends StatelessWidget {
@@ -15,6 +16,7 @@ class AtodeApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'Atode',
       debugShowCheckedModeBanner: false,
+      theme: AtodeTheme.light(),
       routerConfig: _router,
     );
   }
