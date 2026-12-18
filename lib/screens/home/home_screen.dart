@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/atode_store.dart';
 import '../../router.dart';
+import '../../services/reminders.dart';
 import '../../theme/atode_theme.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/atode_screen.dart';
@@ -17,6 +18,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = AtodeScope.of(context);
+    final blocked = ReminderScope.of(context).blocked;
     final textTheme = Theme.of(context).textTheme;
     final time = store.worryTime.label;
     final waiting = store.waiting();
@@ -105,11 +107,23 @@ class HomeScreen extends StatelessWidget {
                     ),
                     Text(time, style: textTheme.displaySmall),
                     Text(
-                      store.reminderOn ? 'Reminder on' : 'Reminder off',
+                      !store.reminderOn
+                          ? 'Reminder off'
+                          : blocked
+                          ? 'Reminder on, in Atode only'
+                          : 'Reminder on',
                       style: textTheme.bodySmall?.copyWith(
                         color: AtodeExtras.of(context).mutedOnTinted,
                       ),
                     ),
+                    if (store.reminderOn && blocked)
+                      Text(
+                        'Notifications are off for Atode in your phone’s '
+                        'settings, so you’ll see it when you open Atode.',
+                        style: textTheme.bodySmall?.copyWith(
+                          color: AtodeExtras.of(context).mutedOnTinted,
+                        ),
+                      ),
                   ],
                 ),
               ),

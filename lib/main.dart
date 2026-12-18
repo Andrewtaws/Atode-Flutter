@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 import 'data/atode_store.dart';
+import 'services/phone_notifications.dart';
+import 'services/reminders.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,5 +16,14 @@ Future<void> main() async {
     debugPrint('Atode: storage unavailable ($error)');
     store = AtodeStore.inMemory();
   }
-  runApp(AtodeApp(store: store));
+  final reminders = Reminders(store, PhoneNotifications());
+  await reminders.start();
+  final fromReminder = await reminders.launchedFromReminder();
+  final app = AtodeApp(store: store, reminders: reminders);
+  runApp(app);
+  if (fromReminder) {
+    WidgetsBinding.instance.addPostFrameCallback((_) => app.openReview());
+  }
+  // Notifications may have been turned on or off in the phone's settings.
+  AppLifecycleListener(onResume: reminders.recheck);
 }
