@@ -15,7 +15,6 @@ import 'screens/review/review_screen.dart';
 import 'screens/review/review_worry_screens.dart';
 
 /// Every screen in version 1, by its address.
-///
 abstract final class Routes {
   // Onboarding (blocks 7 to 9)
   static const welcome = '/';
