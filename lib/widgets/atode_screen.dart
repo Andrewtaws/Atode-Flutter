@@ -1,9 +1,7 @@
 import 'package:flutter/semantics.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../router.dart';
-import '../theme/atode_theme.dart';
+import 'buttons.dart';
 
 /// The frame every Atode screen sits in.
 ///
@@ -13,7 +11,7 @@ import '../theme/atode_theme.dart';
 /// - The heading comes first in reading order, then the help button, then
 ///   the content, so focus order matches what people see (WCAG 2.4.3).
 /// - "I need help now" sits in the same place on every screen
-///   (WCAG 3.2.6). It is styled in block 4 and finished in block 5.
+///   (WCAG 3.2.6).
 /// - Content scrolls, so nothing is cut off at large text sizes or in
 ///   landscape (WCAG 1.3.4, 1.4.4, 1.4.10).
 class AtodeScreen extends StatelessWidget {
@@ -58,13 +56,7 @@ class AtodeScreen extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: Semantics(
                       sortKey: const OrdinalSortKey(2),
-                      child: TextButton.icon(
-                        onPressed: () => context.canPop()
-                            ? context.pop()
-                            : context.go(Routes.home),
-                        icon: const Icon(Icons.arrow_back),
-                        label: const Text('Back'),
-                      ),
+                      child: const BackLink(),
                     ),
                   ),
                 const SizedBox(height: 8),
@@ -87,27 +79,6 @@ class AtodeScreen extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// "I need help now". Opens the support screen.
-class HelpButton extends StatelessWidget {
-  const HelpButton({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final extras = AtodeExtras.of(context);
-    return FilledButton.icon(
-      style: FilledButton.styleFrom(
-        backgroundColor: extras.help,
-        foregroundColor: extras.onHelp,
-        minimumSize: const Size(48, 44),
-        shape: const StadiumBorder(),
-      ),
-      onPressed: () => context.push(Routes.help),
-      icon: const Icon(Icons.add_box),
-      label: const Text('I need help now'),
     );
   }
 }

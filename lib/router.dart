@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
+import 'screens/component_gallery.dart';
 import 'screens/placeholder_screens.dart';
 
 /// Every screen in version 1, by its address.
@@ -25,6 +27,9 @@ abstract final class Routes {
 
   // Support (block 5)
   static const help = '/help';
+
+  // Every component on one screen. Debug builds only.
+  static const components = '/components';
 }
 
 GoRouter buildRouter({String initialLocation = Routes.welcome}) {
@@ -79,6 +84,11 @@ GoRouter buildRouter({String initialLocation = Routes.welcome}) {
         path: Routes.help,
         builder: (context, state) => const HelpScreen(),
       ),
+      if (kDebugMode)
+        GoRoute(
+          path: Routes.components,
+          builder: (context, state) => const ComponentGalleryScreen(),
+        ),
     ],
   );
 }
