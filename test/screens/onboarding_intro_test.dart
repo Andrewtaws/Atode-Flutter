@@ -3,12 +3,7 @@ import 'package:atode/router.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-Future<void> tapVisible(WidgetTester tester, Finder finder) async {
-  await tester.scrollUntilVisible(finder, 200);
-  await tester.pumpAndSettle();
-  await tester.tap(finder);
-  await tester.pumpAndSettle();
-}
+import '../helpers.dart';
 
 void main() {
   group('Welcome', () {
