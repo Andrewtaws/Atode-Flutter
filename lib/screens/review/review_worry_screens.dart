@@ -267,7 +267,7 @@ class _ReviewWhatCanBeDoneScreenState extends State<ReviewWhatCanBeDoneScreen> {
           choices: const [
             Choice(_Act.canAct, 'I can do something'),
             Choice(_Act.cantControl, 'I can’t control this'),
-            Choice(_Act.again, 'Not now, review tomorrow'),
+            Choice(_Act.again, 'Not now, park it again'),
           ],
           value: _act,
           onChanged: (a) => setState(() {

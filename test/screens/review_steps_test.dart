@@ -93,12 +93,12 @@ void main() {
     expect(saved.note, 'Ask for a quote');
   });
 
-  testWidgets('"Not now, review tomorrow" parks it till tomorrow', (
+  testWidgets('"Not now, park it again" parks it till tomorrow', (
     tester,
   ) async {
     await open(tester);
     await tapVisible(tester, find.text('Yes'));
-    await tapVisible(tester, find.text('Not now, review tomorrow'));
+    await tapVisible(tester, find.text('Not now, park it again'));
     await tapVisible(tester, find.text('Update my thought'));
     final saved = store.byTicket(worry.ticket)!;
     expect(saved.isParked, isTrue);
