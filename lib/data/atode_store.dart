@@ -22,6 +22,7 @@ class AtodeStore extends ChangeNotifier {
   bool _reminderOn = true;
   int _lastTicket = 0;
   List<Worry> _worries = [];
+  String? _notTodayOn;
 
   /// Opens the phone's storage and loads what is there.
   static Future<AtodeStore> open({DateTime Function()? clock}) async {
@@ -49,6 +50,16 @@ class AtodeStore extends ChangeNotifier {
 
   /// Every worry, oldest first.
   List<Worry> get worries => List.unmodifiable(_worries);
+
+  /// True after "Not today" on Home's worry time card, until tomorrow.
+  bool get saidNotToday => _notTodayOn == _dayKey(_now());
+
+  /// "Not today": hides the worry time card until tomorrow.
+  Future<void> notToday() => _update(() => _notTodayOn = _dayKey(_now()));
+
+  static String _dayKey(DateTime d) =>
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-'
+      '${d.day.toString().padLeft(2, '0')}';
 
   /// Worries not yet reviewed, oldest first.
   List<Worry> get parked => _worries.where((w) => w.isParked).toList();
@@ -138,6 +149,7 @@ class AtodeStore extends ChangeNotifier {
     _reminderOn = true;
     _lastTicket = 0;
     _worries = [];
+    _notTodayOn = null;
     notifyListeners();
     await _storage.remove(_key);
   }
@@ -161,6 +173,7 @@ class AtodeStore extends ChangeNotifier {
     'reminderOn': _reminderOn,
     'lastTicket': _lastTicket,
     'worries': [for (final w in _worries) w.toJson()],
+    'notTodayOn': ?_notTodayOn,
   };
 
   /// Loads saved data. Damaged data is skipped rather than crashing the
@@ -174,6 +187,9 @@ class AtodeStore extends ChangeNotifier {
       _onboarded = json['onboarded'] == true;
       _worryTime = WorryTime.fromJson(json['worryTime'] as String?);
       _reminderOn = json['reminderOn'] != false;
+      _notTodayOn = json['notTodayOn'] is String
+          ? json['notTodayOn'] as String
+          : null;
       _worries = [
         for (final item in (json['worries'] as List?) ?? const [])
           ?Worry.fromJson(item),

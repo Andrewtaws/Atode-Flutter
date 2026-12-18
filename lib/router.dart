@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import 'screens/component_gallery.dart';
 import 'screens/help_screen.dart';
+import 'screens/home/home_screen.dart';
 import 'screens/onboarding/first_worry_screen.dart';
 import 'screens/onboarding/how_it_works_screen.dart';
 import 'screens/onboarding/ticket_screen.dart';
