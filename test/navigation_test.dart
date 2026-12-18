@@ -117,8 +117,7 @@ void main() {
   testWidgets('a review answered "No" reaches the updated screen', (
     tester,
   ) async {
-    await tester.pumpWidget(AtodeApp(initialLocation: Routes.home));
-    await tester.tap(find.text('Review worries early'));
+    await tester.pumpWidget(AtodeApp(initialLocation: Routes.review));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Open a worry'));
     await tester.pumpAndSettle();

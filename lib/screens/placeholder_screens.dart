@@ -8,20 +8,6 @@ import '../widgets/atode_screen.dart';
 // screen in its own block of the build plan. The buttons only show the
 // way through the app.
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) => _Placeholder(
-    title: 'Welcome back',
-    block: 10,
-    next: const {
-      'Add a new worry': Routes.quickAdd,
-      'Review worries early': Routes.review,
-    },
-  );
-}
-
 class QuickAddScreen extends StatelessWidget {
   const QuickAddScreen({super.key});
 
