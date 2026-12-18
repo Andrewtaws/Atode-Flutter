@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/atode_store.dart';
 import '../../data/models.dart';
 import '../../router.dart';
+import '../../services/reminders.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/atode_screen.dart';
 import '../../widgets/buttons.dart';
@@ -67,6 +68,9 @@ class _WorryTimeScreenState extends State<WorryTimeScreen> {
     final store = AtodeScope.read(context);
     await store.setWorryTime(_time);
     await store.setReminder(_reminder);
+    // Ask for notifications now, when the person has just said yes to a
+    // reminder, never at start.
+    if (_reminder && mounted) await ReminderScope.read(context).askPermission();
     if (mounted) await context.push(Routes.firstWorry);
   }
 
