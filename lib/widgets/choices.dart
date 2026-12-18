@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/tokens.dart';
+import 'focus_ring.dart';
 
 /// One option in a [ChoiceGroup] or [TopicGrid].
 class Choice<T> {
@@ -176,27 +177,30 @@ class _SelectableSurface extends StatelessWidget {
       label: label,
       excludeSemantics: true,
       onTap: onTap,
-      child: Material(
-        color: selected ? AtodeColors.selected : AtodeColors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: radius,
-          side: BorderSide(
-            color: selected ? AtodeColors.ink : AtodeColors.lineControl,
-            width: selected ? 2 : 1,
+      child: FocusRing(
+        radius: AtodeRadius.control,
+        child: Material(
+          color: selected ? AtodeColors.selected : AtodeColors.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: radius,
+            side: BorderSide(
+              color: selected ? AtodeColors.ink : AtodeColors.lineControl,
+              width: selected ? 2 : 1,
+            ),
           ),
-        ),
-        child: InkWell(
-          borderRadius: radius,
-          onTap: onTap,
-          focusColor: AtodeColors.lilac200,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: minHeight),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AtodeSpace.lg,
-                vertical: AtodeSpace.md,
+          child: InkWell(
+            borderRadius: radius,
+            onTap: onTap,
+            focusColor: AtodeColors.lilac200,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: minHeight),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AtodeSpace.lg,
+                  vertical: AtodeSpace.md,
+                ),
+                child: Center(widthFactor: 1, child: child),
               ),
-              child: Center(widthFactor: 1, child: child),
             ),
           ),
         ),
