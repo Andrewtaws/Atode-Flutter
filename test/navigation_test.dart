@@ -17,6 +17,7 @@ const titles = {
   Routes.reviewStillAffects: 'Does this still affect you?',
   Routes.reviewWhatCanBeDone: 'What can be done about this worry?',
   Routes.reviewDone: 'This has been updated',
+  Routes.pastWorryPath: 'Past worry',
   Routes.help: 'You don’t have to carry this alone',
 };
 
@@ -117,9 +118,9 @@ void main() {
   testWidgets('a review answered "No" reaches the updated screen', (
     tester,
   ) async {
-    await tester.pumpWidget(AtodeApp(initialLocation: Routes.review));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Open a worry'));
+    await tester.pumpWidget(
+      AtodeApp(initialLocation: Routes.reviewStillAffects),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('No'));
     await tester.pumpAndSettle();

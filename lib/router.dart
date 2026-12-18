@@ -11,6 +11,7 @@ import 'screens/onboarding/welcome_screen.dart';
 import 'screens/onboarding/worry_time_screen.dart';
 import 'screens/park/quick_add_screen.dart';
 import 'screens/placeholder_screens.dart';
+import 'screens/review/review_screen.dart';
 
 /// Every screen in version 1, by its address.
 ///
@@ -39,6 +40,13 @@ abstract final class Routes {
   static const reviewStillAffects = '/review/still-affects';
   static const reviewWhatCanBeDone = '/review/what-can-be-done';
   static const reviewDone = '/review/done';
+  static const pastWorryPath = '/review/past';
+
+  /// Reviewing one parked worry.
+  static String reviewWorry(int number) => '$reviewStillAffects?t=$number';
+
+  /// Reading one reviewed worry.
+  static String pastWorry(int number) => '$pastWorryPath?t=$number';
 
   // Support (block 5)
   static const help = '/help';
@@ -86,7 +94,12 @@ GoRouter buildRouter({String initialLocation = Routes.welcome}) {
       ),
       GoRoute(
         path: Routes.review,
-        builder: (context, state) => const ReviewScreen(),
+        builder: (context, state) =>
+            ReviewScreen(showPast: state.uri.queryParameters['tab'] == 'past'),
+      ),
+      GoRoute(
+        path: Routes.pastWorryPath,
+        builder: (context, state) => const PastWorryScreen(),
       ),
       GoRoute(
         path: Routes.reviewStillAffects,

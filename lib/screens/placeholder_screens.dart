@@ -8,18 +8,6 @@ import '../widgets/atode_screen.dart';
 // screen in its own block of the build plan. The buttons only show the
 // way through the app.
 
-class ReviewScreen extends StatelessWidget {
-  const ReviewScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) => _Placeholder(
-    title: 'Review worries',
-    block: 13,
-    showBack: true,
-    next: const {'Open a worry': Routes.reviewStillAffects},
-  );
-}
-
 class ReviewStillAffectsScreen extends StatelessWidget {
   const ReviewStillAffectsScreen({super.key});
 
@@ -52,6 +40,18 @@ class ReviewDoneScreen extends StatelessWidget {
     title: 'This has been updated',
     block: 15,
     next: const {'Done': Routes.review},
+  );
+}
+
+class PastWorryScreen extends StatelessWidget {
+  const PastWorryScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) => const _Placeholder(
+    title: 'Past worry',
+    block: 15,
+    showBack: true,
+    next: {},
   );
 }
 
