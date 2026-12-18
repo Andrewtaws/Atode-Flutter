@@ -16,6 +16,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          # Keeps Gradle's downloads between runs, so a build doesn't fetch
+          # everything from Maven Central again (it has rate-limited us).
+          cache: gradle
 
       - uses: subosito/flutter-action@v2
         with:
@@ -36,7 +39,15 @@ jobs:
         run: flutter test
 
       - name: Build Android app (debug)
-        run: flutter build apk --debug
+        # Downloads from Maven Central and Google sometimes fail for a
+        # moment (HTTP 429, a cut-off file). Try up to three times.
+        run: |
+          for attempt in 1 2 3; do
+            flutter build apk --debug && exit 0
+            echo "Build attempt $attempt failed; retrying in 60s"
+            sleep 60
+          done
+          exit 1
 
       - name: Upload Android app
         uses: actions/upload-artifact@v7
